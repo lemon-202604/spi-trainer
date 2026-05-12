@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SPI-G練習" />
+  <title>SPI-G ペーパーテスト 時間意識トレーニング</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; height: 100%; font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Segoe UI', sans-serif; }
+    body { background: #f1f5f9; }
+    button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+    button:active { opacity: 0.82; transform: scale(0.97); }
+
+    /* ── Start ── */
+    .start-wrap { min-height: 100vh; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .start-card { max-width: 480px; width: 100%; }
+    .start-icon { font-size: 48px; text-align: center; margin-bottom: 8px; }
+    .start-title { color: #fff; font-size: 21px; font-weight: 800; text-align: center; margin: 0 0 4px; }
+    .start-badge { display: inline-block; background: #f59e0b; color: #fff; font-size: 11px; font-weight: 800; border-radius: 8px; padding: 2px 10px; margin: 0 auto 8px; display: block; text-align: center; width: fit-content; margin: 4px auto 10px; }
+    .start-sub { color: #a5b4fc; font-size: 11px; text-align: center; margin: 0 0 16px; }
+    .stat-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .stat-box { flex: 1; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 8px; text-align: center; }
+    .stat-num { color: #fff; font-size: 22px; font-weight: 800; }
+    .stat-lbl { color: #a5b4fc; font-size: 10px; }
+    .info-block { background: rgba(255,255,255,0.07); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .info-heading { color: #e0e7ff; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .cat-name { font-weight: 700; font-size: 12px; margin-bottom: 5px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .tag { background: rgba(255,255,255,0.1); color: #c7d2fe; font-size: 10px; border-radius: 5px; padding: 2px 8px; }
+    .tag-new { background: rgba(245,158,11,0.3); color: #fde68a; font-size: 10px; border-radius: 5px; padding: 2px 8px; }
+    .feature-row { display: flex; gap: 8px; color: #c7d2fe; font-size: 11px; margin-bottom: 6px; line-height: 1.5; align-items: flex-start; }
+    .feature-icon { font-size: 13px; flex-shrink: 0; }
+    .btn-start { width: 100%; padding: 16px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-radius: 14px; font-size: 15px; font-weight: 800; box-shadow: 0 6px 24px rgba(245,158,11,0.45); margin-bottom: 10px; }
+    .btn-history { width: 100%; padding: 13px; background: rgba(255,255,255,0.1); color: #c7d2fe; border-radius: 14px; font-size: 14px; font-weight: 700; border: 1px solid rgba(255,255,255,0.2); }
+    .history-badge { display: inline-block; background: #6366f1; color: #fff; font-size: 10px; font-weight: 800; border-radius: 10px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+
+    /* ── Question ── */
+    .q-wrap { min-height: 100vh; background: #f1f5f9; display: flex; align-items: flex-start; justify-content: center; padding: 20px 14px; }
+    .q-inner { max-width: 600px; width: 100%; }
+    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .progress-num { font-size: 12px; color: #64748b; font-weight: 600; }
+    .badge-row { display: flex; gap: 5px; }
+    .badge { font-size: 10px; border-radius: 5px; padding: 2px 8px; font-weight: 700; }
+    .badge-lang { background: #ede9fe; color: #7c3aed; }
+    .badge-num { background: #d1fae5; color: #059669; }
+    .badge-sub { background: #f1f5f9; color: #64748b; }
+    .badge-paper { background: #fef3c7; color: #d97706; }
+    .progress-bar-wrap { height: 4px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 4px; transition: width 0.3s; }
+    .q-card { background: #fff; border-radius: 18px; padding: 20px 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); margin-bottom: 12px; }
+    .timer-box { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px; margin-bottom: 18px; transition: background 0.3s; }
+    .timer-num { font-size: 22px; font-weight: 800; min-width: 40px; text-align: center; transition: color 0.3s; }
+    .timer-track { flex: 1; height: 8px; border-radius: 4px; overflow: hidden; }
+    .timer-fill { height: 100%; border-radius: 4px; transition: width 1s linear, background 0.3s; }
+    .timer-label { font-size: 11px; font-weight: 700; min-width: 52px; text-align: right; transition: color 0.3s; }
+    .q-text { font-size: 14px; font-weight: 600; color: #1e293b; line-height: 1.9; margin-bottom: 18px; white-space: pre-line; }
+    .q-note { font-size: 12px; color: #64748b; background: #f8fafc; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; border-left: 3px solid #cbd5e1; white-space: pre-line; line-height: 1.7; }
+    .opt-btn { width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #e2e8f0; background: #fff; color: #1e293b; font-size: 14px; font-weight: 500; text-align: left; margin-bottom: 8px; display: block; transition: border-color 0.15s, background 0.15s; }
+    .opt-btn.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .opt-btn.wrong   { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .opt-btn.dim     { background: #f8fafc; border-color: #e2e8f0; color: #94a3b8; }
+    .opt-label { font-weight: 700; margin-right: 7px; }
+    .explain-box { margin-top: 14px; padding: 12px 14px; background: #f0f9ff; border-radius: 10px; border-left: 4px solid #0ea5e9; }
+    .explain-title { font-weight: 700; color: #0369a1; font-size: 12px; margin-bottom: 5px; }
+    .explain-body { font-size: 12px; color: #1e293b; white-space: pre-line; line-height: 1.7; }
+    .btn-next { width: 100%; padding: 14px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-radius: 14px; font-size: 15px; font-weight: 800; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+
+    /* ── Results ── */
+    .r-wrap { min-height: 100vh; background: #f1f5f9; padding: 20px 14px; }
+    .r-inner { max-width: 600px; margin: 0 auto; }
+    .r-header { text-align: center; margin-bottom: 16px; }
+    .r-eyebrow { font-size: 10px; color: #64748b; letter-spacing: .1em; margin-bottom: 3px; }
+    .r-title { font-size: 20px; font-weight: 800; color: #1e293b; margin: 0; }
+    .r-card { background: #fff; border-radius: 18px; padding: 18px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); margin-bottom: 14px; }
+    .r-score-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .grade-circle { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .grade-letter { font-size: 30px; font-weight: 900; }
+    .stat-mini-row { flex: 1; display: flex; gap: 8px; flex-wrap: wrap; }
+    .stat-mini { flex: 1; min-width: 76px; padding: 9px 6px; background: #f8fafc; border-radius: 10px; text-align: center; }
+    .stat-mini-val { font-size: 19px; font-weight: 800; }
+    .stat-mini-lbl { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .stat-mini-sub { font-size: 9px; color: #94a3b8; }
+    .chart-title { font-size: 13px; font-weight: 700; color: #1e293b; margin: 0 0 12px; }
+    .chart-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .chart-lbl { font-size: 10px; color: #475569; width: 86px; flex-shrink: 0; text-align: right; }
+    .chart-track { flex: 1; height: 18px; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+    .chart-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 5px; }
+    .chart-val { font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; }
+    .dual-row { margin-bottom: 10px; }
+    .dual-lbl { font-size: 10px; color: #475569; margin-bottom: 3px; }
+    .dual-bar-wrap { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .dual-bar-track { flex: 1; height: 10px; background: #f1f5f9; border-radius: 3px; overflow: hidden; }
+    .dual-bar-fill { height: 100%; border-radius: 3px; }
+    .dual-bar-val { font-size: 9px; color: #64748b; min-width: 28px; }
+    .dual-bar-name { font-size: 9px; width: 52px; flex-shrink: 0; }
+    .q-list-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; margin-bottom: 5px; }
+    .q-list-row.ok   { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .q-list-row.skip { background: #fefce8; border: 1px solid #fde68a; }
+    .q-list-row.ng   { background: #fef2f2; border: 1px solid #fecaca; }
+    .q-list-idx { font-weight: 700; font-size: 11px; color: #64748b; min-width: 24px; }
+    .q-list-sub { flex: 1; font-size: 11px; color: #334155; }
+    .q-list-time { font-size: 10px; color: #64748b; }
+    .q-list-result { font-weight: 700; font-size: 11px; min-width: 56px; text-align: right; }
+    .clr-ok   { color: #16a34a; }
+    .clr-skip { color: #d97706; }
+    .clr-ng   { color: #dc2626; }
+    .btn-row { display: flex; gap: 10px; }
+    .btn-home { flex: 1; padding: 13px; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 13px; font-weight: 700; color: #475569; }
+    .btn-retry { flex: 2; padding: 13px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 12px; font-size: 13px; font-weight: 800; color: #fff; box-shadow: 0 4px 14px rgba(245,158,11,0.35); }
+    .save-notice { display: flex; align-items: center; gap: 8px; background: #d1fae5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: #065f46; font-weight: 600; }
+
+    /* ── History ── */
+    .h-wrap { min-height: 100vh; background: #f1f5f9; padding: 20px 14px; }
+    .h-inner { max-width: 600px; margin: 0 auto; }
+    .h-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .btn-back { padding: 8px 14px; background: #fff; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 13px; font-weight: 700; color: #475569; }
+    .h-title { font-size: 18px; font-weight: 800; color: #1e293b; margin: 0; }
+    .h-card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); margin-bottom: 12px; }
+    .h-empty { text-align: center; padding: 48px 20px; color: #94a3b8; font-size: 14px; }
+    .trend-wrap { display: flex; align-items: flex-end; gap: 4px; height: 60px; margin-bottom: 8px; }
+    .trend-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; height: 100%; justify-content: flex-end; }
+    .trend-bar { width: 100%; border-radius: 3px 3px 0 0; min-height: 3px; }
+    .trend-bar-lbl { font-size: 8px; color: #94a3b8; }
+    .trend-legend { display: flex; gap: 14px; justify-content: center; font-size: 10px; color: #64748b; margin-top: 4px; }
+    .trend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 3px; vertical-align: middle; }
+    .hist-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px 14px; margin-bottom: 8px; cursor: pointer; }
+    .hist-item-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .hist-date { font-size: 11px; color: #64748b; flex: 1; }
+    .hist-grade { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
+    .hist-acc { font-size: 18px; font-weight: 800; }
+    .hist-bar-row { display: flex; gap: 3px; height: 8px; border-radius: 4px; overflow: hidden; }
+    .hist-bar-ok   { background: #10b981; }
+    .hist-bar-ng   { background: #ef4444; }
+    .hist-bar-skip { background: #f59e0b; }
+    .hist-meta { display: flex; gap: 12px; margin-top: 6px; font-size: 10px; color: #94a3b8; }
+    .hist-detail { margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; display: none; }
+    .hist-detail.open { display: block; }
+    .hist-sub-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .hist-sub-lbl { font-size: 10px; color: #475569; width: 72px; flex-shrink: 0; text-align: right; }
+    .hist-sub-track { flex: 1; height: 12px; background: #f1f5f9; border-radius: 3px; overflow: hidden; }
+    .hist-sub-fill { height: 100%; border-radius: 3px; }
+    .hist-sub-val { font-size: 10px; color: #64748b; min-width: 30px; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .summary-cell { background: #f8fafc; border-radius: 10px; padding: 10px 12px; }
+    .summary-cell-val { font-size: 18px; font-weight: 800; }
+    .summary-cell-lbl { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .btn-clear { width: 100%; padding: 11px; background: #fff; border: 1px solid #fecaca; border-radius: 10px; font-size: 12px; font-weight: 600; color: #ef4444; margin-top: 6px; }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ══════════════════════════════════════════════
+//  問題データ（SPI-G ペーパーテスト対応・全36問）
+// ══════════════════════════════════════════════
+const QUESTIONS = [
+
+  // ━━━━━━━━━━━━━ 言語 ━━━━━━━━━━━━━
+
+  // ── 語句の意味 ──
+  { id:1, category:"言語", subcategory:"語句の意味", timeLimit:35,
+    question:"「忖度（そんたく）」の意味として最も適切なものはどれか。",
+    options:["他人の気持ちや意図を推し量ること","物事を素直に受け入れること","慎重に物事を判断すること","自分の意見を強く主張すること"],
+    answer:0, explanation:"「忖度」とは、相手の気持ちや意図を推し量ること。\n「上司の意向を忖度する」のように使う。" },
+
+  { id:2, category:"言語", subcategory:"語句の意味", timeLimit:35,
+    question:"「齟齬（そご）」の意味として最も適切なものはどれか。",
+    options:["長い時間をかけて進めること","物事や考えがかみ合わず食い違うこと","問題を先送りにすること","細部にこだわりすぎること"],
+    answer:1, explanation:"「齟齬」とは、物事や考えがかみ合わず食い違いが生じること。\n「認識に齟齬が生じる」のように使う。" },
+
+  { id:3, category:"言語", subcategory:"語句の意味", timeLimit:35,
+    question:"「瑕疵（かし）」の意味として最も適切なものはどれか。",
+    options:["優れた才能","新しい発見","欠点・傷・不具合","不思議な縁"],
+    answer:2, explanation:"「瑕疵」とは、傷・欠点・不具合のこと。\n契約や法律の場面でよく使われる語。" },
+
+  // ── 二語の関係 ──
+  { id:4, category:"言語", subcategory:"二語の関係", timeLimit:40,
+    question:"「楽器 : ピアノ」と同じ関係（種類 : 具体例）にあるものはどれか。",
+    options:["野菜 : 大根","海 : 波","電車 : 駅","映画 : 俳優"],
+    answer:0, explanation:"「楽器：ピアノ」は「カテゴリ：その具体例」の関係。\n「野菜：大根」も同様に「カテゴリ：具体例」の関係。" },
+
+  { id:5, category:"言語", subcategory:"二語の関係", timeLimit:40,
+    question:"「医師 : 患者」と同じ関係（サービスを提供する側 : 受ける側）にあるものはどれか。",
+    options:["弁護士 : 依頼人","警察 : 犯人","親 : 子","先生 : 教科書"],
+    answer:0, explanation:"「医師：患者」は専門的サービスを提供する側と受ける側の関係。\n「弁護士：依頼人」も同様。" },
+
+  { id:6, category:"言語", subcategory:"二語の関係", timeLimit:40,
+    question:"「明 : 暗」と同じ関係（対義語）にあるものはどれか。",
+    options:["利益 : 損失","海 : 川","空 : 青","春 : 夏"],
+    answer:0, explanation:"「明：暗」は意味が正反対の対義語の関係。\n「利益：損失」も正反対の意味を持つ対義語。" },
+
+  // ── 語句の用法（ペーパーテスト特有） ──
+  { id:7, category:"言語", subcategory:"語句の用法", timeLimit:50,
+    question:"次の文の下線部の「かける」と同じ意味で使われているものを選べ。\n\n「彼女は毎朝、花に水を__かける__」",
+    options:["橋を__かける__","電話を__かける__","料理に塩を__かける__","鍵を__かける__"],
+    answer:2, explanation:"「水をかける」は液体・粉末を上からそそぐ・ふりかける意味。\n「塩をかける」も同様の意味で使われている。" },
+
+  { id:8, category:"言語", subcategory:"語句の用法", timeLimit:50,
+    question:"次の文の下線部の「つく」と同じ意味で使われているものを選べ。\n\n「部屋に入ると、照明が__ついた__」",
+    options:["嘘を__ついた__","決意が__ついた__","テレビが__ついた__","駅に__ついた__"],
+    answer:2, explanation:"「照明がつく」は電気器具が点灯・起動するという意味。\n「テレビがつく」も同様に器具が起動する意味。" },
+
+  { id:9, category:"言語", subcategory:"語句の用法", timeLimit:50,
+    question:"次の文の下線部の「たつ」と同じ意味で使われているものを選べ。\n\n「彼は激しい怒りが__たった__」",
+    options:["3年が__たった__","計画が__たった__","煙が__たった__","腹が__たった__"],
+    answer:3, explanation:"「怒りがたつ」は感情が高ぶるという意味。\n「腹がたつ」も同様に怒りの感情が高まる意味。" },
+
+  { id:10, category:"言語", subcategory:"語句の用法", timeLimit:50,
+    question:"次の文の下線部の「かえる」と同じ意味で使われているものを選べ。\n\n「この問題の解き方を別の方法に__かえた__」",
+    options:["実家に__帰る__","方針を__変える__","カエルが鳴いた","卵が孵化（かえった）"],
+    answer:1, explanation:"「解き方をかえる」は「別のものに替える・切り替える」という意味。\n「方針を変える」も同様に「別のものに切り替える」意味。" },
+
+  // ── 文章整序（ペーパーテスト特有） ──
+  { id:11, category:"言語", subcategory:"文章整序", timeLimit:80,
+    question:"次の(ア)〜(エ)を意味が通るように並べ替えた時、\n最初にくる文はどれか。\n\n(ア) しかし、過度なストレスは体と心に深刻なダメージを与える。\n(イ) 適度なストレスは人間の成長を促す場合がある。\n(ウ) したがって、ストレスとは上手に付き合うことが大切だ。\n(エ) このことから、ストレスには良い面と悪い面があることがわかる。",
+    options:["(ア)","(イ)","(ウ)","(エ)"],
+    answer:1, explanation:"正しい順番：(イ)→(ア)→(エ)→(ウ)\nイで「ストレスには良い面がある」と提示し、\nア（逆接・悪い面も）→エ（まとめ）→ウ（結論）の流れ。最初は(イ)。" },
+
+  { id:12, category:"言語", subcategory:"文章整序", timeLimit:80,
+    question:"次の(ア)〜(エ)を意味が通るように並べ替えた時、\n2番目にくる文はどれか。\n\n(ア) その結果、森林の面積は急速に減少している。\n(イ) 近年、地球温暖化の影響で降雨パターンが変化している。\n(ウ) さらに、人間による森林開発も加速している。\n(エ) このままでは生態系への深刻な影響が懸念される。",
+    options:["(ア)","(イ)","(ウ)","(エ)"],
+    answer:2, explanation:"正しい順番：(イ)→(ウ)→(ア)→(エ)\nイ（問題提起）→ウ（さらに追加の問題）→ア（その結果）→エ（懸念）。2番目は(ウ)。" },
+
+  { id:13, category:"言語", subcategory:"文章整序", timeLimit:80,
+    question:"次の(ア)〜(エ)を意味が通るように並べ替えた時、\n3番目にくる文はどれか。\n\n(ア) それは、読書が語彙力や想像力を養うからだ。\n(イ) 専門家は子どもに読書習慣をつけることを勧めている。\n(ウ) また、集中力の向上にも効果があるとされている。\n(エ) このような理由から、学校でも読書時間を設けるべきだろう。",
+    options:["(ア)","(イ)","(ウ)","(エ)"],
+    answer:2, explanation:"正しい順番：(イ)→(ア)→(ウ)→(エ)\nイ（主張）→ア（理由1）→ウ（また、理由2）→エ（結論）。3番目は(ウ)。" },
+
+  { id:14, category:"言語", subcategory:"文章整序", timeLimit:80,
+    question:"次の(ア)〜(ウ)を意味が通るように並べ替えた時、\n正しい順序はどれか。\n\n(ア) そのため、現代人は積極的に自然の中で過ごす時間を持つことが推奨されている。\n(イ) 都市化が進む現代では、人々が自然に触れる機会が減っている。\n(ウ) 研究によれば、自然の中で過ごすことはストレスの軽減や心身の回復に効果がある。",
+    options:["(ア)→(イ)→(ウ)","(イ)→(ア)→(ウ)","(イ)→(ウ)→(ア)","(ウ)→(イ)→(ア)"],
+    answer:2, explanation:"(イ)問題提起→(ウ)根拠→(ア)提案の流れが自然。\n「だから（ア）推奨される」という結びで締まる。" },
+
+  // ── 長文読解 ──
+  { id:15, category:"言語", subcategory:"長文読解", timeLimit:90,
+    question:"【文章】\n企業における「多様性（ダイバーシティ）」への取り組みが注目されている。多様な人材を受け入れることで、組織に新たな視点がもたらされ、イノベーションが生まれやすくなるとされる。一方で、価値観や働き方の違いによるコミュニケーションの課題も生じる。重要なのは、違いを認め合いながら、共通の目標に向かって協力できる組織文化を醸成することだ。\n\nこの文章のテーマとして最も適切なものはどれか。",
+    options:["ダイバーシティ推進には反対すべきだ","多様性を活かした組織作りの重要性","コミュニケーション問題の解決策","イノベーション創出の方法論"],
+    answer:1, explanation:"文章全体のテーマは「多様性を活かしながら組織文化を醸成すること」。\nBが最も文章の主旨を表している。" },
+
+  { id:16, category:"言語", subcategory:"長文読解", timeLimit:70,
+    question:"【同文章の問い】\n文中の「醸成」に最も近い意味の語はどれか。\n\n（醸成とは：時間をかけてある状態や雰囲気を作り出すこと）",
+    options:["妨害すること","急速に変化させること","徐々に育て作り上げること","破壊すること"],
+    answer:2, explanation:"「醸成」はもともと酒などを醸造することから転じて、\n時間をかけてある状態や雰囲気をゆっくりと作り出すことを意味する。" },
+
+  { id:17, category:"言語", subcategory:"長文読解", timeLimit:70,
+    question:"次の文の（　）に入る最も適切な語を選べ。\n\n「彼女は困難な状況においても（　）を失わず、冷静に対処した」",
+    options:["冷笑","情熱","冷静","平静"],
+    answer:3, explanation:"「平静を失わず」という表現が正しい慣用表現。\n「平静」は穏やかで落ち着いた状態を意味する。" },
+
+  { id:18, category:"言語", subcategory:"長文読解", timeLimit:70,
+    question:"次の文の（　）に入る最も適切な接続詞を選べ。\n\n「彼は長年の研究で重要な成果を上げた。（　）、その成果が世界に認められるまでには、さらに10年の歳月を要した。」",
+    options:["そして","しかし","したがって","なぜなら"],
+    answer:1, explanation:"「成果を上げた」のに「認められるまでに時間がかかった」は\n予想に反する結果 → 逆接の「しかし」が適切。" },
+
+  // ━━━━━━━━━━━━━ 非言語 ━━━━━━━━━━━━━
+
+  // ── 推論 ──
+  { id:19, category:"非言語", subcategory:"推論", timeLimit:90,
+    question:"A〜Eの5人の身長について以下が分かっている。\n① AはBより高い\n② CはDより低い\n③ BはCより高い\n④ Eは全員の中で最も低い\n\n最も身長が高いのは誰か。",
+    options:["A","B","C","D"],
+    answer:0, explanation:"①A>B、③B>C、②D>C（CはDより低い）、④Eが最低。\n整理すると A>B>D>C>E または A>B>C は確定なので最も高いのはA。" },
+
+  { id:20, category:"非言語", subcategory:"推論", timeLimit:90,
+    question:"P、Q、R、Sの4人のテスト得点について以下が分かっている。\n① PはQより高い\n② QはRより高い\n③ RはSより高い\n\n2番目に高い人物は誰か。",
+    options:["P","Q","R","S"],
+    answer:1, explanation:"①〜③を整理するとP>Q>R>Sの順。\n2番目に高いのはQ。" },
+
+  { id:21, category:"非言語", subcategory:"推論", timeLimit:90,
+    question:"あるクラスで以下のことが分かっている。\n① 数学が好きな人は科学も好き\n② 科学が好きな人は読書も好き\n③ 田中さんは数学が好き\n\n田中さんについて確実に言えることはどれか。",
+    options:["田中さんは読書が好き","田中さんは科学が嫌い","田中さんは数学のみが好き","田中さんは読書が嫌い"],
+    answer:0, explanation:"③より田中さんは数学好き。\n①より科学も好き。②より読書も好き。\nよって「田中さんは読書が好き」が確実に言える。" },
+
+  // ── 集合 ──
+  { id:22, category:"非言語", subcategory:"集合", timeLimit:70,
+    question:"あるクラス50人に調査した。スポーツが好きな人30人、音楽が好きな人25人、両方好きな人10人だった。\nどちらも好きでない人は何人か。",
+    options:["3人","5人","10人","15人"],
+    answer:1, explanation:"|スポーツ∪音楽| = 30+25−10 = 45人\nどちらも好きでない：50−45 = 5人" },
+
+  { id:23, category:"非言語", subcategory:"集合", timeLimit:70,
+    question:"A社の社員200人のうち、英語が話せる人70人、中国語が話せる人50人、どちらも話せる人20人だった。\nどちらも話せない人は何人か。",
+    options:["80人","90人","100人","110人"],
+    answer:2, explanation:"|英語∪中国語| = 70+50−20 = 100人\nどちらも話せない：200−100 = 100人" },
+
+  // ── 確率 ──
+  { id:24, category:"非言語", subcategory:"確率", timeLimit:65,
+    question:"3枚のコインを同時に投げる時、2枚以上が表になる確率はいくらか。",
+    options:["1/4","3/8","1/2","5/8"],
+    answer:2, explanation:"全通り：2³ = 8通り\n2枚表：HHT,HTH,THH → 3通り\n3枚表：HHH → 1通り\n合計4通り。確率 = 4/8 = 1/2" },
+
+  { id:25, category:"非言語", subcategory:"確率", timeLimit:65,
+    question:"1〜10の数字が書かれたカードから1枚引く時、引いた数が3の倍数または偶数である確率はいくらか。",
+    options:["3/5","7/10","4/5","9/10"],
+    answer:1, explanation:"3の倍数：3,6,9 → 3枚\n偶数：2,4,6,8,10 → 5枚\n重複（3の倍数かつ偶数）：6 → 1枚\n合計：3+5−1 = 7枚。確率 = 7/10" },
+
+  // ── 損益算 ──
+  { id:26, category:"非言語", subcategory:"損益算", timeLimit:65,
+    question:"原価4,000円の商品に40%の利益を見込んで定価をつけた。定価の20%引きで販売した時の利益はいくらか。",
+    options:["−80円（損失）","80円","320円","480円"],
+    answer:3, explanation:"定価：4,000×1.4 = 5,600円\n販売価格：5,600×0.8 = 4,480円\n利益：4,480−4,000 = 480円" },
+
+  { id:27, category:"非言語", subcategory:"損益算", timeLimit:65,
+    question:"ある商品に仕入れ値の30%増しで定価をつけた。定価から600円値引きして売ったところ、仕入れ値に対して10%の利益が出た。仕入れ値はいくらか。",
+    options:["2,000円","2,500円","3,000円","3,500円"],
+    answer:2, explanation:"仕入れ値をXとする。\n定価=X×1.3。販売価格=X×1.3−600=X×1.1\n0.2X = 600 → X = 3,000円" },
+
+  // ── 速度算 ──
+  { id:28, category:"非言語", subcategory:"速度算", timeLimit:70,
+    question:"山田さんは家から会社まで時速4kmで歩くと予定時刻の10分後に着く。時速6kmで走ると予定時刻の5分前に着く。\n家から会社までの距離はいくらか。",
+    options:["1.5km","2km","2.5km","3km"],
+    answer:3, explanation:"距離をD(km)、予定時刻をT(時間)とする。\nD/4 = T+1/6、D/6 = T−1/12\n引き算：D/4−D/6 = 1/4 → D/12 = 1/4 → D = 3km" },
+
+  { id:29, category:"非言語", subcategory:"速度算", timeLimit:70,
+    question:"全長300mの電車が時速72kmで走っている。この電車が長さ450mのトンネルを完全に通過するのに何秒かかるか。",
+    options:["25秒","30秒","35秒","37.5秒"],
+    answer:3, explanation:"時速72km = 72,000÷3,600 = 20m/秒\n通過距離 = トンネル+電車 = 450+300 = 750m\n時間 = 750÷20 = 37.5秒" },
+
+  // ── 仕事算 ──
+  { id:30, category:"非言語", subcategory:"仕事算", timeLimit:65,
+    question:"ある工事をAが一人でやると12日、Bが一人でやると18日かかる。2人で一緒にやると何日かかるか。",
+    options:["6日","7.2日","8日","9日"],
+    answer:1, explanation:"A=1/12（1日の仕事量）、B=1/18\n合計=1/12+1/18 = 3/36+2/36 = 5/36\n日数 = 36/5 = 7.2日" },
+
+  { id:31, category:"非言語", subcategory:"仕事算", timeLimit:75,
+    question:"ある作業をA・B・Cの3人でやると5日かかる。AとBの2人でやると8日、AとCの2人でやると10日かかる。\nBだけでやると何日かかるか。",
+    options:["8日","10日","15日","20日"],
+    answer:1, explanation:"A+B+C=1/5、A+C=1/10\nB=(A+B+C)−(A+C) = 1/5−1/10 = 1/10\nBだけで10日。" },
+
+  // ── 割合・比 ──
+  { id:32, category:"非言語", subcategory:"割合・比", timeLimit:55,
+    question:"Aの所持金はBの3倍で、AとBの所持金の合計は12,000円だった。\nBの所持金はいくらか。",
+    options:["2,000円","3,000円","4,000円","5,000円"],
+    answer:1, explanation:"A=3B、A+B=12,000\n4B=12,000 → B=3,000円" },
+
+  { id:33, category:"非言語", subcategory:"割合・比", timeLimit:60,
+    question:"ある商品の値段が先月より20%値上がりした。先月の値段に戻すためには今月の値段から何%引き下げればよいか。（小数第2位を四捨五入）",
+    options:["16.7%","20%","25%","30%"],
+    answer:0, explanation:"先月の値段をX、今月=X×1.2\nX×1.2×(1−r)=X → r = 1−1/1.2 = 1/6 ≈ 16.7%" },
+
+  // ── 濃度算（ペーパーテスト特有） ──
+  { id:34, category:"非言語", subcategory:"濃度算", timeLimit:70,
+    question:"8%の食塩水150gと4%の食塩水50gを混ぜると何%の食塩水になるか。",
+    options:["5%","6%","7%","8%"],
+    answer:2, explanation:"食塩量：150×0.08+50×0.04 = 12+2 = 14g\n合計：200g\n濃度：14÷200 = 0.07 = 7%" },
+
+  { id:35, category:"非言語", subcategory:"濃度算", timeLimit:70,
+    question:"10%の食塩水200gに水を何g加えると4%の食塩水になるか。",
+    options:["200g","250g","300g","350g"],
+    answer:2, explanation:"食塩量：200×0.1 = 20g\n4%にするには：20÷(200+x) = 0.04\n200+x = 500 → x = 300g" },
+
+  // ── 場合の数 ──
+  { id:36, category:"非言語", subcategory:"場合の数", timeLimit:55,
+    question:"6人の中から会長1名・副会長1名・書記1名を選ぶ選び方は何通りか。",
+    options:["60通り","90通り","100通り","120通り"],
+    answer:3, explanation:"会長：6通り、副会長：残り5通り、書記：残り4通り\n6×5×4 = 120通り（順番が意味を持つ順列）" },
+];
+
+const LABELS  = ["A","B","C","D"];
+const PALETTE = ["#6366f1","#8b5cf6","#a78bfa","#c4b5fd","#10b981","#059669","#34d399","#6ee7b7","#f59e0b","#ef4444","#ec4899","#14b8a6"];
+const STORAGE_KEY = "spi_g_paper_history";
+const MAX_HISTORY = 30;
+
+// ── ユーティリティ ──────────────────────────
+function timerTheme(ratio) {
+  if (ratio > 0.5) return { fg:"#10b981", bg:"#d1fae5", bar:"#a7f3d0" };
+  if (ratio > 0.25) return { fg:"#f59e0b", bg:"#fef3c7", bar:"#fde68a" };
+  return { fg:"#ef4444", bg:"#fee2e2", bar:"#fca5a5" };
+}
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function gradeOf(acc) {
+  if (acc >= 80) return { l:"S", c:"#f59e0b", bg:"#fef3c7" };
+  if (acc >= 60) return { l:"A", c:"#10b981", bg:"#d1fae5" };
+  if (acc >= 40) return { l:"B", c:"#6366f1", bg:"#ede9fe" };
+  return { l:"C", c:"#ef4444", bg:"#fee2e2" };
+}
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.getFullYear() + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" +
+    String(d.getDate()).padStart(2,"0") + " " +
+    String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+function calcSubs(answers) {
+  const map = {};
+  answers.forEach(a => {
+    const k = a.question.subcategory;
+    if (!map[k]) map[k] = { name:k, correct:0, total:0, tTime:0, tLimit:0, category:a.question.category };
+    map[k].total++; map[k].tTime += a.timeSpent; map[k].tLimit += a.timeLimit;
+    if (a.correct) map[k].correct++;
+  });
+  return Object.values(map).map(d => ({
+    name:d.name, category:d.category,
+    acc: Math.round(d.correct/d.total*100),
+    avgTime: Math.round(d.tTime/d.total*10)/10,
+    avgLimit: Math.round(d.tLimit/d.total),
+  }));
+}
+
+// ── localStorage ──────────────────────────
+function loadHistory() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); } catch { return []; }
+}
+function saveHistory(answers) {
+  const subs = calcSubs(answers);
+  const correct = answers.filter(a=>a.correct).length;
+  const skipped = answers.filter(a=>a.skipped).length;
+  const acc = Math.round(correct/answers.length*100);
+  const record = { date:new Date().toISOString(), total:answers.length, correct, skipped, acc,
+    totalTime:Math.round(answers.reduce((s,a)=>s+a.timeSpent,0)), subcategories:subs };
+  const hist = loadHistory(); hist.push(record);
+  if (hist.length > MAX_HISTORY) hist.splice(0, hist.length-MAX_HISTORY);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(hist)); return true; } catch { return false; }
+}
+function clearHistory() { try { localStorage.removeItem(STORAGE_KEY); } catch {} }
+
+// ══════════════════════════════════════════════
+//  App
+// ══════════════════════════════════════════════
+const App = {
+  phase:"start", idx:0, timeLeft:0, selected:null, answers:[],
+  startMs:0, timerInterval:null,
+
+  init() { this.render(); },
+  startGame() { this.idx=0; this.answers=[]; this.phase="question"; this.initQuestion(); },
+  initQuestion() {
+    clearInterval(this.timerInterval);
+    const q = QUESTIONS[this.idx];
+    this.timeLeft=q.timeLimit; this.selected=null; this.startMs=Date.now();
+    this.render(); this.startTimer();
+  },
+  startTimer() {
+    this.timerInterval = setInterval(() => {
+      if (this.selected!==null) { clearInterval(this.timerInterval); return; }
+      this.timeLeft = Math.max(0, this.timeLeft-1);
+      this.applyTimerDOM();
+      if (this.timeLeft<=0) { clearInterval(this.timerInterval); this.autoSkip(); }
+    }, 1000);
+  },
+  applyTimerDOM() {
+    const q=QUESTIONS[this.idx], ratio=this.timeLeft/q.timeLimit, th=timerTheme(ratio);
+    const box=document.getElementById("timer-box"),num=document.getElementById("timer-num"),
+          fill=document.getElementById("timer-fill"),lbl=document.getElementById("timer-lbl");
+    if(!box) return;
+    box.style.background=th.bg; num.style.color=th.fg; num.textContent=this.timeLeft;
+    fill.style.width=Math.max(0,this.timeLeft/q.timeLimit*100)+"%"; fill.style.background=th.fg;
+    lbl.style.color=th.fg; lbl.textContent="残 "+this.timeLeft+"秒";
+  },
+  autoSkip() {
+    const q=QUESTIONS[this.idx]; this.selected=-1;
+    this.answers.push({question:q,selected:-1,correct:false,timeSpent:q.timeLimit,skipped:true,timeLimit:q.timeLimit});
+    const num=document.getElementById("timer-num"),lbl=document.getElementById("timer-lbl");
+    if(num) num.textContent="⏰"; if(lbl) lbl.textContent="時間切れ";
+    this.renderAnsweredState();
+  },
+  handleAnswer(i) {
+    if(this.selected!==null) return;
+    clearInterval(this.timerInterval);
+    const q=QUESTIONS[this.idx], spent=(Date.now()-this.startMs)/1000;
+    this.selected=i;
+    this.answers.push({question:q,selected:i,correct:i===q.answer,timeSpent:spent,skipped:false,timeLimit:q.timeLimit});
+    this.renderAnsweredState();
+  },
+  renderAnsweredState() {
+    const q=QUESTIONS[this.idx];
+    document.querySelectorAll(".opt-btn").forEach((btn,idx)=>{
+      btn.disabled=true;
+      btn.className="opt-btn"+(idx===q.answer?" correct":idx===this.selected?" wrong":" dim");
+    });
+    const ew=document.getElementById("explain-wrap");
+    if(ew){
+      const skip=this.selected===-1, ok=this.selected===q.answer;
+      ew.innerHTML=`<div class="explain-box">
+        <div class="explain-title">${skip?"⏰ 時間切れ — 正解は "+LABELS[q.answer]+"「"+esc(q.options[q.answer])+"」"
+          :ok?"✅ 正解！":"❌ 不正解 — 正解は "+LABELS[q.answer]+"「"+esc(q.options[q.answer])+"」"}</div>
+        <div class="explain-body">${esc(q.explanation)}</div></div>`;
+    }
+    const nw=document.getElementById("next-wrap");
+    if(nw){
+      const lbl=this.idx+1<QUESTIONS.length?"次の問題へ →":"結果を見る →";
+      nw.innerHTML=`<button class="btn-next" id="btn-next">${lbl}</button>`;
+      document.getElementById("btn-next").onclick=()=>this.handleNext();
+    }
+  },
+  handleNext() {
+    if(this.idx+1>=QUESTIONS.length){ this.phase="results"; this.render(); }
+    else { this.idx++; this.initQuestion(); }
+  },
+
+  render() {
+    const app=document.getElementById("app");
+    if(this.phase==="start") app.innerHTML=this.renderStart();
+    else if(this.phase==="question") app.innerHTML=this.renderQuestion();
+    else if(this.phase==="results") app.innerHTML=this.renderResults();
+    else if(this.phase==="history") app.innerHTML=this.renderHistory();
+    this.attachListeners();
+  },
+
+  renderStart() {
+    const hist=loadHistory();
+    const cats=[...new Set(QUESTIONS.map(q=>q.category))];
+    const catHtml=cats.map(cat=>{
+      const subs=[...new Set(QUESTIONS.filter(q=>q.category===cat).map(q=>q.subcategory))];
+      const color=cat==="言語"?"#a78bfa":"#34d399";
+      const paperTypes=["語句の用法","文章整序","濃度算","場合の数","通過算"];
+      return `<div class="cat-name" style="color:${color}">${cat==="言語"?"📝":"🔢"} ${cat}系</div>
+              <div class="tag-row">${subs.map(s=>`<span class="${paperTypes.includes(s)?"tag-new":"tag"}">${s}${paperTypes.includes(s)?" ★":""}</span>`).join("")}</div>`;
+    }).join("");
+    const histBtn=hist.length>0
+      ?`<button class="btn-history" id="btn-history">📈 過去の記録を見る<span class="history-badge">${hist.length}</span></button>`
+      :`<button class="btn-history" id="btn-history">📈 過去の記録（まだなし）</button>`;
+    return `<div class="start-wrap"><div class="start-card">
+      <div class="start-icon">📝</div>
+      <h1 class="start-title">SPI-G 時間意識トレーニング</h1>
+      <div class="start-badge">ペーパーテスト対応版</div>
+      <p class="start-sub">転職者向け ／ 全${QUESTIONS.length}問 ／ 言語18問・非言語18問</p>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">${QUESTIONS.length}</div><div class="stat-lbl">問</div></div>
+        <div class="stat-box"><div class="stat-num">${cats.length}</div><div class="stat-lbl">分野</div></div>
+        <div class="stat-box"><div class="stat-num">${[...new Set(QUESTIONS.map(q=>q.subcategory))].length}</div><div class="stat-lbl">カテゴリ</div></div>
+      </div>
+      <div class="info-block">
+        <div class="info-heading">📋 出題範囲（★はペーパーテスト特有）</div>${catHtml}
+      </div>
+      <div class="info-block">
+        <div class="info-heading">✨ トレーニング機能</div>
+        <div class="feature-row"><span class="feature-icon">⏱</span><span>問題ごとカウントダウン（残り時間で色が変化）</span></div>
+        <div class="feature-row"><span class="feature-icon">⚡</span><span>時間切れで自動スキップ（本番の緊張感を再現）</span></div>
+        <div class="feature-row"><span class="feature-icon">💡</span><span>解答後に即時解説表示</span></div>
+        <div class="feature-row"><span class="feature-icon">📊</span><span>結果を自動保存・最大${MAX_HISTORY}回分の履歴を蓄積</span></div>
+      </div>
+      <button class="btn-start" id="btn-start">トレーニング開始 →</button>
+      ${histBtn}
+    </div></div>`;
+  },
+
+  renderQuestion() {
+    const q=QUESTIONS[this.idx], num=this.idx+1, total=QUESTIONS.length;
+    const ratio=this.timeLeft/q.timeLimit, th=timerTheme(ratio);
+    const catCls=q.category==="言語"?"badge-lang":"badge-num";
+    const paperTypes=["語句の用法","文章整序","濃度算","場合の数","通過算"];
+    const isPaper=paperTypes.includes(q.subcategory);
+    const opts=q.options.map((opt,i)=>
+      `<button class="opt-btn" data-idx="${i}"><span class="opt-label">${LABELS[i]}.</span>${esc(opt)}</button>`
+    ).join("");
+    return `<div class="q-wrap"><div class="q-inner">
+      <div class="progress-header">
+        <span class="progress-num">問題 ${num} / ${total}</span>
+        <div class="badge-row">
+          <span class="badge ${catCls}">${q.category}</span>
+          ${isPaper?'<span class="badge badge-paper">★ペーパー</span>':''}
+          <span class="badge badge-sub">${q.subcategory}</span>
+        </div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${num/total*100}%"></div></div>
+      <div class="q-card">
+        <div class="timer-box" id="timer-box" style="background:${th.bg}">
+          <div class="timer-num" id="timer-num" style="color:${th.fg}">${this.timeLeft}</div>
+          <div class="timer-track" style="background:${th.bar}">
+            <div class="timer-fill" id="timer-fill" style="width:${ratio*100}%;background:${th.fg}"></div>
+          </div>
+          <div class="timer-label" id="timer-lbl" style="color:${th.fg}">残 ${this.timeLeft}秒</div>
+        </div>
+        <div class="q-text">${esc(q.question)}</div>
+        <div id="opts-wrap">${opts}</div>
+        <div id="explain-wrap"></div>
+      </div>
+      <div id="next-wrap"></div>
+    </div></div>`;
+  },
+
+  renderResults() {
+    const ans=this.answers;
+    const correct=ans.filter(a=>a.correct).length, skipped=ans.filter(a=>a.skipped).length;
+    const totalSec=Math.round(ans.reduce((s,a)=>s+a.timeSpent,0)), acc=Math.round(correct/ans.length*100);
+    const g=gradeOf(acc); const saved=saveHistory(ans);
+    const subs=calcSubs(ans), maxTime=Math.max(...subs.map(s=>s.avgLimit),1);
+    const accChart=subs.map((s,i)=>{
+      const w=Math.max(4,s.acc);
+      return `<div class="chart-row"><div class="chart-lbl">${esc(s.name)}</div>
+        <div class="chart-track"><div class="chart-fill" style="width:${w}%;background:${PALETTE[i%PALETTE.length]}">
+          <span class="chart-val">${s.acc}%</span></div></div></div>`;
+    }).join("");
+    const timeChart=subs.map((s,i)=>{
+      const wA=Math.round(Math.min(s.avgTime,s.avgLimit)/maxTime*100), wL=Math.round(s.avgLimit/maxTime*100);
+      return `<div class="dual-row"><div class="dual-lbl">${esc(s.name)}</div>
+        <div class="dual-bar-wrap"><div class="dual-bar-name" style="color:#6366f1;font-size:9px;">解答時間</div>
+          <div class="dual-bar-track"><div class="dual-bar-fill" style="width:${wA}%;background:${PALETTE[i%PALETTE.length]}"></div></div>
+          <div class="dual-bar-val">${s.avgTime}秒</div></div>
+        <div class="dual-bar-wrap"><div class="dual-bar-name" style="color:#94a3b8;font-size:9px;">制限時間</div>
+          <div class="dual-bar-track"><div class="dual-bar-fill" style="width:${wL}%;background:#cbd5e1"></div></div>
+          <div class="dual-bar-val">${s.avgLimit}秒</div></div></div>`;
+    }).join("");
+    const qList=ans.map((a,i)=>{
+      const cls=a.correct?"ok":a.skipped?"skip":"ng", rc=a.correct?"clr-ok":a.skipped?"clr-skip":"clr-ng";
+      return `<div class="q-list-row ${cls}">
+        <span class="q-list-idx">Q${i+1}</span>
+        <span class="q-list-sub">${esc(a.question.subcategory)}</span>
+        <span class="q-list-time">${Math.round(a.timeSpent)}秒/${a.timeLimit}秒</span>
+        <span class="q-list-result ${rc}">${a.correct?"✓ 正解":a.skipped?"⏰ 切れ":"✗ 不正解"}</span></div>`;
+    }).join("");
+    const saveNotice=saved?`<div class="save-notice">✅ この結果を記録しました（履歴で確認できます）</div>`:"";
+    return `<div class="r-wrap"><div class="r-inner">
+      <div class="r-header"><div class="r-eyebrow">TRAINING COMPLETE</div><h1 class="r-title">結果レポート</h1></div>
+      ${saveNotice}
+      <div class="r-card"><div class="r-score-row">
+        <div class="grade-circle" style="background:${g.bg}"><span class="grade-letter" style="color:${g.c}">${g.l}</span></div>
+        <div class="stat-mini-row">
+          <div class="stat-mini"><div class="stat-mini-val" style="color:#6366f1">${acc}%</div><div class="stat-mini-lbl">正答率</div><div class="stat-mini-sub">${correct}/${ans.length}問</div></div>
+          <div class="stat-mini"><div class="stat-mini-val" style="color:#ef4444">${skipped}問</div><div class="stat-mini-lbl">時間切れ</div><div class="stat-mini-sub">スキップ</div></div>
+          <div class="stat-mini"><div class="stat-mini-val" style="color:#10b981">${totalSec}秒</div><div class="stat-mini-lbl">合計時間</div><div class="stat-mini-sub">平均${Math.round(totalSec/ans.length)}秒/問</div></div>
+        </div></div></div>
+      <div class="r-card"><div class="chart-title">📊 カテゴリ別 正答率</div>${accChart}</div>
+      <div class="r-card"><div class="chart-title">⏱️ 解答時間 vs 制限時間</div>${timeChart}</div>
+      <div class="r-card"><div class="chart-title">📋 問題別 詳細</div>${qList}</div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button class="btn-home" id="btn-home">← ホームへ</button>
+        <button class="btn-retry" id="btn-retry">もう一度挑戦 →</button>
+      </div>
+      <button class="btn-home" id="btn-view-hist" style="width:100%;text-align:center;">📈 過去の記録を見る</button>
+    </div></div>`;
+  },
+
+  renderHistory() {
+    const hist=loadHistory().slice().reverse();
+    if(hist.length===0) return `<div class="h-wrap"><div class="h-inner">
+      <div class="h-header"><button class="btn-back" id="btn-back">← 戻る</button><h1 class="h-title">過去の記録</h1></div>
+      <div class="h-empty">まだ記録がありません。<br>トレーニングを完了すると自動で保存されます。</div></div></div>`;
+    const avgAcc=Math.round(hist.reduce((s,r)=>s+r.acc,0)/hist.length);
+    const bestAcc=Math.max(...hist.map(r=>r.acc));
+    const recentAvg=Math.round(hist.slice(0,3).reduce((s,r)=>s+r.acc,0)/Math.min(3,hist.length));
+    const trendData=hist.slice(0,10).reverse();
+    const trendMax=Math.max(...trendData.map(r=>r.acc),1);
+    const trendBars=trendData.map(r=>{
+      const h=Math.round(r.acc/trendMax*100);
+      const color=r.acc>=80?"#10b981":r.acc>=60?"#6366f1":r.acc>=40?"#f59e0b":"#ef4444";
+      return `<div class="trend-bar-wrap"><div class="trend-bar" style="height:${h}%;background:${color};width:100%"></div><div class="trend-bar-lbl">${r.acc}%</div></div>`;
+    }).join("");
+    const cards=hist.map((r,i)=>{
+      const g=gradeOf(r.acc);
+      const okPct=Math.round(r.correct/r.total*100), ngPct=Math.round((r.total-r.correct-r.skipped)/r.total*100), skPct=Math.round(r.skipped/r.total*100);
+      const subHtml=r.subcategories.map((s,si)=>`<div class="hist-sub-row">
+        <div class="hist-sub-lbl">${esc(s.name)}</div>
+        <div class="hist-sub-track"><div class="hist-sub-fill" style="width:${s.acc}%;background:${PALETTE[si%PALETTE.length]}"></div></div>
+        <div class="hist-sub-val">${s.acc}%</div></div>`).join("");
+      return `<div class="hist-item" id="hist-item-${i}">
+        <div class="hist-item-header"><div class="hist-date">🕐 ${fmtDate(r.date)}</div>
+          <div class="hist-grade" style="background:${g.bg}"><span style="color:${g.c};font-weight:900">${g.l}</span></div>
+          <div class="hist-acc" style="color:${g.c}">${r.acc}%</div></div>
+        <div class="hist-bar-row"><div class="hist-bar-ok" style="flex:${okPct}"></div>
+          <div class="hist-bar-ng" style="flex:${ngPct}"></div><div class="hist-bar-skip" style="flex:${skPct}"></div></div>
+        <div class="hist-meta"><span>✓ ${r.correct}問正解</span><span>✗ ${r.total-r.correct-r.skipped}問不正解</span><span>⏰ ${r.skipped}問切れ</span><span>⏱ ${r.totalTime}秒</span></div>
+        <div class="hist-detail" id="hist-detail-${i}"><div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:8px;">カテゴリ別 正答率</div>${subHtml}</div>
+      </div>`;
+    }).join("");
+    return `<div class="h-wrap"><div class="h-inner">
+      <div class="h-header"><button class="btn-back" id="btn-back">← 戻る</button><h1 class="h-title">過去の記録</h1></div>
+      <div class="h-card"><div class="chart-title" style="margin-bottom:8px">📊 正答率トレンド（直近${trendData.length}回）</div>
+        <div class="trend-wrap">${trendBars}</div>
+        <div class="trend-legend"><span><span class="trend-dot" style="background:#10b981"></span>S(80%+)</span>
+          <span><span class="trend-dot" style="background:#6366f1"></span>A(60%+)</span>
+          <span><span class="trend-dot" style="background:#f59e0b"></span>B(40%+)</span>
+          <span><span class="trend-dot" style="background:#ef4444"></span>C</span></div></div>
+      <div class="h-card"><div class="chart-title" style="margin-bottom:10px">📈 累計サマリー</div>
+        <div class="summary-grid">
+          <div class="summary-cell"><div class="summary-cell-val" style="color:#6366f1">${hist.length}回</div><div class="summary-cell-lbl">総挑戦回数</div></div>
+          <div class="summary-cell"><div class="summary-cell-val" style="color:#10b981">${bestAcc}%</div><div class="summary-cell-lbl">最高正答率</div></div>
+          <div class="summary-cell"><div class="summary-cell-val" style="color:#f59e0b">${avgAcc}%</div><div class="summary-cell-lbl">平均正答率（全体）</div></div>
+          <div class="summary-cell"><div class="summary-cell-val" style="color:#8b5cf6">${recentAvg}%</div><div class="summary-cell-lbl">最近3回の平均</div></div>
+        </div></div>
+      <div class="h-card"><div class="chart-title" style="margin-bottom:10px">🗓 記録一覧（タップで詳細）</div>${cards}</div>
+      <button class="btn-clear" id="btn-clear">🗑 記録をすべて削除</button>
+    </div></div>`;
+  },
+
+  attachListeners() {
+    const on=(id,fn)=>{ const el=document.getElementById(id); if(el) el.onclick=fn; };
+    on("btn-start",()=>this.startGame());
+    on("btn-history",()=>{ this.phase="history"; this.render(); });
+    on("btn-home",()=>{ this.phase="start"; this.render(); });
+    on("btn-retry",()=>this.startGame());
+    on("btn-view-hist",()=>{ this.phase="history"; this.render(); });
+    on("btn-back",()=>{ this.phase="start"; this.render(); });
+    on("btn-clear",()=>{ if(confirm("記録をすべて削除しますか？")){ clearHistory(); this.render(); } });
+    document.querySelectorAll(".opt-btn").forEach(btn=>{
+      btn.onclick=()=>this.handleAnswer(parseInt(btn.dataset.idx));
+    });
+    loadHistory().slice().reverse().forEach((_,i)=>{
+      const item=document.getElementById("hist-item-"+i), detail=document.getElementById("hist-detail-"+i);
+      if(item&&detail) item.onclick=()=>detail.classList.toggle("open");
+    });
+  },
+};
+
+App.init();
+</script>
+</body>
+</html>
